@@ -29,6 +29,65 @@
   </script>
 </head>
 <body>
+  <div id="splash" aria-hidden="true" hidden>
+    <div class="sp-blob sp-b1"></div><div class="sp-blob sp-b2"></div><div class="sp-blob sp-b3"></div>
+    <div class="sp-sprinkles"></div>
+    <div class="sp-center">
+      <div class="sp-logo-wrap"><span class="sp-ring"></span><span class="sp-ring sp-r2"></span>
+        <div class="sp-logo"><img id="sp-icon" src="icons/icon-192.png" alt=""><span class="sp-shine"></span></div>
+      </div>
+      <h1 class="sp-name" id="sp-name"></h1>
+      <p class="sp-tag" id="sp-tag"></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('splash');
+      var shown = false;
+      try { shown = sessionStorage.getItem('cd-abertura') === '1'; sessionStorage.setItem('cd-abertura', '1'); } catch (e) {}
+      if (shown) { el.remove(); window.cdSplashDone = function () {}; return; }
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem('cd-tela:pub:ajustes') || '{}') || {}; } catch (e) {}
+      var name = s.app_name || 'Cozinha Doce';
+      var tag = s.tagline || 'doces feitos com carinho';
+      if (s.icon_192_url || s.icon_url) document.getElementById('sp-icon').src = s.icon_192_url || s.icon_url;
+      var h = document.getElementById('sp-name');
+      Array.from(name).forEach(function (ch, i) {
+        var sp = document.createElement('span');
+        sp.textContent = ch === ' ' ? '\u00a0' : ch;
+        sp.style.animationDelay = (0.55 + i * 0.045) + 's';
+        h.appendChild(sp);
+      });
+      h.setAttribute('aria-label', name);
+      document.getElementById('sp-tag').textContent = tag;
+      var box = el.querySelector('.sp-sprinkles');
+      var cores = ['#ffd1dc', '#fff3b0', '#b8f2e6', '#ffffff', '#ffb3c7', '#f6b04a'];
+      for (var i = 0; i < 18; i++) {
+        var d = document.createElement('i');
+        d.style.left = (Math.random() * 100) + '%';
+        d.style.background = cores[i % cores.length];
+        d.style.animationDelay = (Math.random() * 1.6) + 's';
+        d.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+        d.style.setProperty('--r', (Math.random() * 360) + 'deg');
+        box.appendChild(d);
+      }
+      el.hidden = false;
+      document.documentElement.classList.add('splashing');
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var minEnd = Date.now() + (reduce ? 500 : 1900);
+      var gone = false;
+      function sair() {
+        if (gone) return; gone = true;
+        el.classList.add('out');
+        document.documentElement.classList.remove('splashing');
+        setTimeout(function () { el.remove(); }, reduce ? 250 : 900);
+      }
+      // O app chama cdSplashDone() quando a primeira tela foi desenhada.
+      window.cdSplashDone = function () { setTimeout(sair, Math.max(0, minEnd - Date.now())); };
+      el.addEventListener('click', function () { if (Date.now() > minEnd - 1200) sair(); });
+      setTimeout(sair, 4500); // nunca prende o cliente, mesmo se algo falhar
+    })();
+  </script>
   <div id="app">
     <main id="view" aria-live="polite">
       <div class="boot" role="status" aria-label="Carregando"><svg class="boot-mac" viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f5"/><stop offset="1" stop-color="#ffc2d4"/></linearGradient></defs><ellipse class="mac-shadow" cx="60" cy="104" rx="44" ry="5"/><g class="mac-bot"><path d="M6.466666666666667 68.8 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 q3.345833333333333 -3.3 6.691666666666666 0 L113.53333333333333 73.93333333333334 L6.466666666666667 73.93333333333334 Z" fill="#f59bb6"/><path d="M5 73.2 Q60 70.26666666666667 115 73.2 C115 97.4 5 97.4 5 73.2Z" fill="url(#tb)"/></g><g class="mac-fill"><rect x="10.866666666666667" y="51.2" width="98.26666666666667" height="17.6" rx="6.6" fill="#7a4a32"/></g><g class="mac-top"><path d="M6.466666666666667 51.2 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 q3.345833333333333 3.3 6.691666666666666 0 L113.53333333333333 46.06666666666667 L6.466666666666667 46.06666666666667 Z" fill="#f59bb6"/><path d="M5 46.8 C5 7.933333333333337 115 7.933333333333337 115 46.8 Q60 49.733333333333334 5 46.8Z" fill="url(#tb)"/><ellipse cx="38.733333333333334" cy="28.46666666666667" rx="18.333333333333332" ry="5.5" fill="#fff" opacity=".6" transform="rotate(-10 38.733333333333334 28.46666666666667)"/></g></svg></div>
