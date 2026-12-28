@@ -80,7 +80,12 @@
         if (gone) return; gone = true;
         el.classList.add('out');
         document.documentElement.classList.remove('splashing');
-        setTimeout(function () { el.remove(); }, reduce ? 250 : 900);
+        setTimeout(function () {
+          // Sem isto, ao tirar a abertura a tela repetiria o esmaecer de entrada e piscaria.
+          var tela = document.getElementById('view').firstElementChild;
+          if (tela) tela.classList.add('sem-esmaecer');
+          el.remove();
+        }, reduce ? 250 : 900);
       }
       // O app chama cdSplashDone() quando a primeira tela foi desenhada.
       window.cdSplashDone = function () { setTimeout(sair, Math.max(0, minEnd - Date.now())); };
